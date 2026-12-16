@@ -17,14 +17,18 @@ import type {
 
 export namespace MurakumoCoverage {
   export type PropertyKeys =
-    | 'coverageScore'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
+    | 'failureCount'
     | 'governanceStatus'
-    | 'isPassing'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
@@ -37,9 +41,15 @@ export namespace MurakumoCoverage {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +65,12 @@ export namespace MurakumoCoverage {
     /**
      *   property status: active
      *
+     *   display name: 'EmittedAt'
+     */
+    readonly emittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -67,9 +83,9 @@ export namespace MurakumoCoverage {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'FailureCount'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly failureCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +95,21 @@ export namespace MurakumoCoverage {
     /**
      *   property status: active
      *
-     *   display name: 'IsPassing'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPassing: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
     strictProps: MurakumoCoverage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoCoverage';
-    description: 'Coverage report data from the murakumo module tracking test and generation coverage.';
+    description: 'A coverage report record emitted by the Murakumo system tracking test coverage, risk counters, and governance compliance metrics.';
     displayName: 'Murakumo Coverage';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       policy: $ObjectMetadata.Link<GovernorPolicy, false>;
@@ -154,9 +182,15 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageScore'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +206,12 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EmittedAt'
+       */
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -184,9 +224,9 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'FailureCount'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      failureCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +236,21 @@ export interface MurakumoCoverage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPassing'
+       *   display name: 'OntologyVerificationState'
        */
-      isPassing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

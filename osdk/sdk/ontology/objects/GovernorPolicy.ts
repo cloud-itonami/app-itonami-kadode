@@ -18,24 +18,34 @@ import type {
 
 export namespace GovernorPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enforcementScope'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isEnforced'
     | 'lastEvaluatedAt'
-    | 'policyCategory'
+    | 'ontologyVerificationState'
     | 'policyName'
+    | 'policyType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageRecords: MurakumoCoverage.ObjectSet;
+    readonly coverageReports: MurakumoCoverage.ObjectSet;
     readonly rung: $SingleLinkAccessor<EscalationRung>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,6 +58,12 @@ export namespace GovernorPolicy {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnforcementScope'
+     */
+    readonly enforcementScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +85,9 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEnforced'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +97,27 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PolicyName'
      */
     readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyType'
+     */
+    readonly policyType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     strictProps: GovernorPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorPolicy';
-    description: 'A policy rule enforced by the governor module to maintain the non-lawyer boundary and charter compliance.';
+    description: 'A policy record enforcing the non-弁 (UPL) boundary and charter-clean constraints, including egress and execution-mode governance.';
     displayName: 'Governor Policy';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageRecords: $ObjectMetadata.Link<MurakumoCoverage, true>;
+      coverageReports: $ObjectMetadata.Link<MurakumoCoverage, true>;
       rung: $ObjectMetadata.Link<EscalationRung, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +200,12 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnforcementScope'
+       */
+      enforcementScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +227,9 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEnforced'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +239,27 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      policyCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PolicyName'
        */
       policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyType'
+       */
+      policyType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

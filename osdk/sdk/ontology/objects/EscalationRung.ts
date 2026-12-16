@@ -18,24 +18,40 @@ import type {
 
 export namespace EscalationRung {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMessengerPermitted'
-    | 'requiresNegotiation'
+    | 'isAvailable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskCounter'
     | 'rungLabel'
     | 'rungLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cases: $SingleLinkAccessor<ResignationCase>;
-    readonly enforcingPolicies: GovernorPolicy.ObjectSet;
+    readonly case: $SingleLinkAccessor<ResignationCase>;
+    readonly policies: GovernorPolicy.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageScore'
+     */
+    readonly coverageScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +85,27 @@ export namespace EscalationRung {
     /**
      *   property status: active
      *
-     *   display name: 'IsMessengerPermitted'
+     *   display name: 'IsAvailable'
      */
-    readonly isMessengerPermitted: $PropType['boolean'] | undefined;
+    readonly isAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresNegotiation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresNegotiation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskCounter'
+     */
+    readonly riskCounter: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface EscalationRung extends $ObjectTypeDefinition {
     strictProps: EscalationRung.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EscalationRung';
-    description: 'A rung on the escalation ladder from self-resignation through messenger relay to union and lawyer.';
+    description: 'A rung on the escalation ladder (self → 使者 messenger → labour union → lawyer) with policy constraints and coverage metrics.';
     displayName: 'Escalation Rung';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,31 @@ export interface EscalationRung extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cases: $ObjectMetadata.Link<ResignationCase, false>;
-      enforcingPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
+      case: $ObjectMetadata.Link<ResignationCase, false>;
+      policies: $ObjectMetadata.Link<GovernorPolicy, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageScore'
+       */
+      coverageScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +227,27 @@ export interface EscalationRung extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMessengerPermitted'
+       *   display name: 'IsAvailable'
        */
-      isMessengerPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresNegotiation'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresNegotiation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskCounter'
+       */
+      riskCounter: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
