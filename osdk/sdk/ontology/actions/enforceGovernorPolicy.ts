@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforceGovernorPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace enforceGovernorPolicy {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enforcementScope: {
+      displayName: 'EnforcementScope';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,8 +53,8 @@ export namespace enforceGovernorPolicy {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
@@ -53,16 +65,28 @@ export namespace enforceGovernorPolicy {
       nullable: true;
       type: 'timestamp';
     };
-    policyCategory: {
-      displayName: 'PolicyCategory';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     policyName: {
       displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    policyType: {
+      displayName: 'PolicyType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +104,16 @@ export namespace enforceGovernorPolicy {
   };
 
   /**
-   * Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.
+   * Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enforcementScope?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -93,13 +121,17 @@ export namespace enforceGovernorPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
     readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly policyCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly policyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly policyType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace enforceGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.
+     * Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforceGovernorPolicy.Params,
@@ -124,28 +156,32 @@ export namespace enforceGovernorPolicy {
 }
 
 /**
- * Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.
+ * Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [enforcementScope]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} policyCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} policyType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enforceGovernorPolicy extends ActionDefinition<enforceGovernorPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforceGovernorPolicy';
-    description: 'Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.';
+    description: 'Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.';
     displayName: 'Enforce Governor Policy';
     modifiedEntities: {
       GovernorPolicy: {

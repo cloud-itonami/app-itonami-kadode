@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kadode-v1",
   "ontologyApiName": "cloudItonamiAppItonamiKadode",
-  "ontologySha256": "1b3b4d6557ba703dabdfbb163ba97c1abc12ccfc257ae3067cb7d7bc38b22870",
-  "ontologyMetadataSha256": "4b47d2898a7a1178ca7ea710f2bd4399c3ba3bee7052f645485a60e00204382d",
-  "sdkTreeSha256": "a656810056b64212d43cfa11de7966caae3aa0db9607a698d7dd861f038a566a",
-  "fileCount": 19,
+  "ontologySha256": "a6bbf997558f301ade23cc474601dcb25acd43d2ff30a285b9277ff230b51191",
+  "ontologyMetadataSha256": "ccf634e6fbe0ef36f8bb1bc383f7569c5c1c98104e3fdec648faafe1707f9f0a",
+  "sdkTreeSha256": "b02db78444da154ed59a716ba49b8e47e3dfc8f00ba067028806d7768eaad275",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "2496e77bf19d513f7d4cba8a4126bec6ea512a1050c2bc9517a6b77e38d80a67"
+      "sha256": "867ba76ec68cf1a42170a50259885d2b1ff22697ac10fb914433e02aab4f57d9"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "ca81b248128778501dc8f4066bbd8a5de908c317f7f2a9ebe1d32f7503167fec"
+      "sha256": "54eb2772d9cb3baa56e9e48b1f605370039f30bd793f816828178f08e0b267db"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/classifyResignationSituation.ts",
-      "sha256": "0d28c99106281c013b3bb6bc0da05c831d73db80d7229de4eb47cc0e89b8423d"
+      "sha256": "10d6b72674bb2e804734c1e5eb79f2dba3c60d26b1732a9388c4027e567a71f8"
     },
     {
       "path": "sdk/ontology/actions/dispatchMessengerRelay.ts",
-      "sha256": "6b4e64d58d032e492b33a98a3cde6c96819040c260332488c6d2403e339f9422"
+      "sha256": "8e124c0a5361dc6cbdc443774614120fc70b1ea384d42523e5aa380757aeb0d7"
     },
     {
       "path": "sdk/ontology/actions/emitMurakumoCoverage.ts",
-      "sha256": "0f587e70312627e66796dc4b842e560a7b5c61f8da2812be49b37402e0dc3df6"
+      "sha256": "e1c09b0b6bdf745c0232f4b3188eca1ed04e41bcd72fa5fea9261b1d0739ff6a"
     },
     {
       "path": "sdk/ontology/actions/enforceGovernorPolicy.ts",
-      "sha256": "faff5e435e9e16a491cdcc9d9a1e27244684c7eca55c4bc68e38c11d915f106e"
+      "sha256": "7425eaedee5573d06707030828b6914fc5f336b01c7823859e348d136ef7490b"
     },
     {
       "path": "sdk/ontology/actions/generateResignationDocument.ts",
-      "sha256": "c6b8875ed8fc0b22a60ea12b7dfec9ab45a84bcda17c11971d3fd8d168de6b48"
+      "sha256": "8565ae6cef146faa093438212a3840f9ac80428b71f0eedbabe819eb3da91e76"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "6600a61a5dd7433ee8de80615a2369a274de737bef12c13afcf9298da32bf71d"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a40257bbaf5b2cbf675b12cae7bc5ddfbc48dc6f565411e7c4c61414e18ba299"
+      "sha256": "76096e97e3f236e9adf0c8fad3acdca3f160b0416fad50d016e154cafd61ae7c"
     },
     {
       "path": "sdk/ontology/objects/EscalationRung.ts",
-      "sha256": "72706c18b3ca5781cce4fe335f94a3ce60a1a45248eba84cdd8094a7c22dea47"
+      "sha256": "c531f725edc4547669ef39bace8d13946bf7797d94f19cb36151df442e2abfb9"
     },
     {
       "path": "sdk/ontology/objects/GovernorPolicy.ts",
-      "sha256": "cc85e1155f49311ea6e087d0467d1812fadcf735eaa0658340f451696911df7e"
+      "sha256": "869d871c207314795552cabaa32987421c1b1db99bb759184d26513e96556c5d"
     },
     {
       "path": "sdk/ontology/objects/MessengerRelay.ts",
-      "sha256": "d46fbeb6fe9479d535e829448761599cffe6c41f874a6ef11889739e6b2f88fe"
+      "sha256": "f7ee07406854a51a0afab7369b1d24dd730575eb4fc7d0c07dec92c9b183ab27"
     },
     {
       "path": "sdk/ontology/objects/MurakumoCoverage.ts",
-      "sha256": "ab61d46e55dcac2e73d244433c1b436651eb3a0cb9ddb00005802714c848e623"
+      "sha256": "d3e443a608d9c47e696aa5e23e8152fb7c18041c83cabe94c8d07218a0db77ec"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "2e8e7ba3a1a3767d5dc8ce268fcf60bb74379b02a3b6da59355b8bb529c276a0"
     },
     {
       "path": "sdk/ontology/objects/ResignationCase.ts",
-      "sha256": "92139de74edabb6e7065de5b35c71e11df8ce7fcc135adad9b9f2398602ff245"
+      "sha256": "c733ffb6af46fd0b477bbd4ae46539cdfdbf850fd29061c8a100b3d716167b84"
     },
     {
       "path": "sdk/ontology/objects/ResignationDocument.ts",
-      "sha256": "106db142fdbecee44f641d26e8532c48c5b9496c114e0a6ba1b81fd4d59c3aae"
+      "sha256": "5f4adccbd0729068d9f1aba1a9a8e6a96cf0e0a379e9f2476eb87c153bc6eec4"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "4a69fbe85cfdbcd2c6d27d1a0bd04ced8d39da5335203961a77eff67f4b88dca"
     },
     {
       "path": "sdk/ontology/queries.ts",

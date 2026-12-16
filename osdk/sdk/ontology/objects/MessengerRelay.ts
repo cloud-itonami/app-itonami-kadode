@@ -17,15 +17,19 @@ import type {
 
 export namespace MessengerRelay {
   export type PropertyKeys =
+    | 'acknowledgedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dispatchedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUnilateral'
+    | 'isNonNegotiating'
+    | 'ontologyVerificationState'
     | 'refusalReason'
     | 'relayStatus'
-    | 'relayTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +41,27 @@ export namespace MessengerRelay {
     /**
      *   property status: active
      *
+     *   display name: 'AcknowledgedAt'
+     */
+    readonly acknowledgedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DispatchedAt'
+     */
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +89,15 @@ export namespace MessengerRelay {
     /**
      *   property status: active
      *
-     *   display name: 'IsUnilateral'
+     *   display name: 'IsNonNegotiating'
      */
-    readonly isUnilateral: $PropType['boolean'] | undefined;
+    readonly isNonNegotiating: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +113,9 @@ export namespace MessengerRelay {
     /**
      *   property status: active
      *
-     *   display name: 'RelayTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relayTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface MessengerRelay extends $ObjectTypeDefinition {
     strictProps: MessengerRelay.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MessengerRelay';
-    description: 'A relay event where kadode acts as a 使者 (messenger) transmitting an already-formed unilateral resignation.';
+    description: 'A relay record representing the 使者 (messenger) dispatch of a non-negotiating unilateral resignation, enforcing the non-代理人 boundary.';
     displayName: 'Messenger Relay';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface MessengerRelay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       case: $ObjectMetadata.Link<ResignationCase, false>;
@@ -154,9 +182,27 @@ export interface MessengerRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AcknowledgedAt'
+       */
+      acknowledgedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DispatchedAt'
+       */
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +230,15 @@ export interface MessengerRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUnilateral'
+       *   display name: 'IsNonNegotiating'
        */
-      isUnilateral: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isNonNegotiating: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +254,9 @@ export interface MessengerRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelayTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      relayTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

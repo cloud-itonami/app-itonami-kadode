@@ -17,7 +17,8 @@ import type {
 
 export namespace ResignationDocument {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'canonicalTargetId'
+    | 'contentAddress'
     | 'createdAt'
     | 'documentType'
     | 'egressPermitted'
@@ -25,8 +26,9 @@ export namespace ResignationDocument {
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isCharterClean'
-    | 'statutoryCitation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statutoryBasis'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,15 @@ export namespace ResignationDocument {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentAddress'
+     */
+    readonly contentAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +94,21 @@ export namespace ResignationDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsCharterClean'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCharterClean: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryCitation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statutoryCitation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatutoryBasis'
+     */
+    readonly statutoryBasis: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ResignationDocument extends $ObjectTypeDefinition {
     strictProps: ResignationDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResignationDocument';
-    description: 'A content-addressed resignation document generated for the worker, citing statutory basis.';
+    description: 'A content-addressed resignation document (退職届, 退職願, 即時退職通知, 内容証明, 有給取得届) generated for the worker with statutory basis citations.';
     displayName: 'Resignation Document';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ResignationDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       case: $ObjectMetadata.Link<ResignationCase, false>;
@@ -161,9 +175,15 @@ export interface ResignationDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentAddress'
+       */
+      contentAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +229,21 @@ export interface ResignationDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCharterClean'
+       *   display name: 'OntologyVerificationState'
        */
-      isCharterClean: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryCitation'
+       *   display name: 'RepositoryAnchorId'
        */
-      statutoryCitation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatutoryBasis'
+       */
+      statutoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

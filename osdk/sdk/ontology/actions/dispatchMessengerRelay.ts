@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchMessengerRelay {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acknowledgedAt: {
+      displayName: 'AcknowledgedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,16 +59,22 @@ export namespace dispatchMessengerRelay {
       nullable: false;
       type: 'string';
     };
-    isUnilateral: {
-      displayName: 'IsUnilateral';
+    isNonNegotiating: {
+      displayName: 'IsNonNegotiating';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     refusalReason: {
       displayName: 'RefusalReason';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     relayStatus: {
@@ -59,11 +83,11 @@ export namespace dispatchMessengerRelay {
       nullable: false;
       type: 'string';
     };
-    relayTimestamp: {
-      displayName: 'RelayTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,16 @@ export namespace dispatchMessengerRelay {
   };
 
   /**
-   * Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.
+   * Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.
    */
   export interface Params {
+    readonly acknowledgedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,13 +123,15 @@ export namespace dispatchMessengerRelay {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUnilateral: ActionParam.PrimitiveType<'boolean'>;
+    readonly isNonNegotiating: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly refusalReason?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly refusalReason: ActionParam.PrimitiveType<'string'>;
 
     readonly relayStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly relayTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace dispatchMessengerRelay {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.
+     * Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchMessengerRelay.Params,
@@ -124,28 +156,32 @@ export namespace dispatchMessengerRelay {
 }
 
 /**
- * Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.
+ * Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [acknowledgedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isUnilateral
- * @param {ActionParam.PrimitiveType<"string">} [refusalReason]
+ * @param {ActionParam.PrimitiveType<"boolean">} isNonNegotiating
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} refusalReason
  * @param {ActionParam.PrimitiveType<"string">} relayStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} relayTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchMessengerRelay extends ActionDefinition<dispatchMessengerRelay.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchMessengerRelay';
-    description: 'Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.';
+    description: 'Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.';
     displayName: 'Dispatch Messenger Relay';
     modifiedEntities: {
       MessengerRelay: {

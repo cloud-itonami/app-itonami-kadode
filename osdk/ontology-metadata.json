@@ -2,7 +2,7 @@
   "actionTypes": {
     "classify-resignation-situation": {
       "apiName": "classify-resignation-situation",
-      "description": "Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.",
+      "description": "Classifies the worker's situation and recommends the lawful route on the escalation ladder.",
       "displayName": "Classify Resignation Situation",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -35,15 +44,6 @@
           },
           "description": "",
           "displayName": "EmployerName",
-          "required": true,
-          "typeClasses": []
-        },
-        "employmentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmploymentType",
           "required": true,
           "typeClasses": []
         },
@@ -136,13 +136,40 @@
           "required": false,
           "typeClasses": []
         },
-        "resignationDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ResignationDate",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "recommendedRoute": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecommendedRoute",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "situationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SituationType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "dispatch-messenger-relay": {
       "apiName": "dispatch-messenger-relay",
-      "description": "Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.",
+      "description": "Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.",
       "displayName": "Dispatch Messenger Relay",
       "operations": [
         {
@@ -187,6 +214,24 @@
         }
       ],
       "parameters": {
+        "acknowledgedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AcknowledgedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,6 +239,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,13 +330,22 @@
             }
           }
         },
-        "isUnilateral": {
+        "isNonNegotiating": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsUnilateral",
+          "displayName": "IsNonNegotiating",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "refusalReason": {
@@ -291,7 +354,7 @@
           },
           "description": "",
           "displayName": "RefusalReason",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "relayStatus": {
@@ -303,13 +366,13 @@
           "required": true,
           "typeClasses": []
         },
-        "relayTimestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RelayTimestamp",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +399,7 @@
     },
     "emit-murakumo-coverage": {
       "apiName": "emit-murakumo-coverage",
-      "description": "Generates a coverage report from test and generation runs via the murakumo module.",
+      "description": "Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.",
       "displayName": "Emit Murakumo Coverage",
       "operations": [
         {
@@ -345,12 +408,21 @@
         }
       ],
       "parameters": {
-        "coverageScore": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CoverageScore",
+          "displayName": "CoverageRatio",
           "required": true,
           "typeClasses": []
         },
@@ -370,6 +442,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -408,12 +489,12 @@
             }
           }
         },
-        "generatedAt": {
+        "failureCount": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "FailureCount",
           "required": true,
           "typeClasses": []
         },
@@ -452,12 +533,30 @@
             }
           }
         },
-        "isPassing": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPassing",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +593,7 @@
     },
     "enforce-governor-policy": {
       "apiName": "enforce-governor-policy",
-      "description": "Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.",
+      "description": "Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.",
       "displayName": "Enforce Governor Policy",
       "operations": [
         {
@@ -503,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -519,6 +627,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "enforcementScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EnforcementScope",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -592,12 +709,12 @@
             }
           }
         },
-        "isActive": {
+        "isEnforced": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEnforced",
           "required": true,
           "typeClasses": []
         },
@@ -610,13 +727,13 @@
           "required": false,
           "typeClasses": []
         },
-        "policyCategory": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyCategory",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "policyName": {
@@ -626,6 +743,24 @@
           "description": "",
           "displayName": "PolicyName",
           "required": true,
+          "typeClasses": []
+        },
+        "policyType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +787,7 @@
     },
     "generate-resignation-document": {
       "apiName": "generate-resignation-document",
-      "description": "Generates a content-addressed resignation document citing the worker's statutory basis.",
+      "description": "Generates the worker's own resignation document, content-addressed, citing statutory basis.",
       "displayName": "Generate Resignation Document",
       "operations": [
         {
@@ -661,12 +796,21 @@
         }
       ],
       "parameters": {
-        "contentHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentAddress",
           "required": true,
           "typeClasses": []
         },
@@ -739,7 +883,7 @@
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -777,22 +921,31 @@
             }
           }
         },
-        "isCharterClean": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCharterClean",
-          "required": false,
-          "typeClasses": []
-        },
-        "statutoryCitation": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StatutoryCitation",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statutoryBasis": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatutoryBasis",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kadode under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EscalationRung": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,19 +1084,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "cases",
+          "apiName": "case",
           "cardinality": "ONE",
-          "displayName": "cases",
+          "displayName": "case",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResignationCase.case-at-rung.EscalationRung",
+          "linkTypeRid": "ri.ResignationCase.case-escalates-to-rung.EscalationRung",
           "objectTypeApiName": "ResignationCase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "enforcingPolicies",
+          "apiName": "policies",
           "cardinality": "MANY",
-          "displayName": "enforcingPolicies",
-          "linkTypeRid": "ri.EscalationRung.rung-enforced-by-policy.GovernorPolicy",
+          "displayName": "policies",
+          "linkTypeRid": "ri.EscalationRung.rung-governed-by-policy.GovernorPolicy",
           "objectTypeApiName": "GovernorPolicy",
           "status": "ACTIVE"
         }
@@ -960,7 +1105,7 @@
         "aliases": [],
         "apiName": "EscalationRung",
         "datasources": [],
-        "description": "A rung on the escalation ladder from self-resignation through messenger relay to union and lawyer.",
+        "description": "A rung on the escalation ladder (self → 使者 messenger → labour union → lawyer) with policy constraints and coverage metrics.",
         "displayName": "Escalation Rung",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1115,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EscalationRung.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageScore",
+            "rid": "ri.EscalationRung.coverageScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1030,24 +1199,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMessengerPermitted": {
+          "isAvailable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMessengerPermitted",
-            "rid": "ri.EscalationRung.isMessengerPermitted",
+            "displayName": "IsAvailable",
+            "rid": "ri.EscalationRung.isAvailable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresNegotiation": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresNegotiation",
-            "rid": "ri.EscalationRung.requiresNegotiation",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EscalationRung.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EscalationRung.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskCounter": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RiskCounter",
+            "rid": "ri.EscalationRung.riskCounter",
             "status": {
               "type": "active"
             },
@@ -1112,7 +1305,7 @@
     "GovernorPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1125,14 +1318,14 @@
           "cardinality": "ONE",
           "displayName": "rung",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EscalationRung.rung-enforced-by-policy.GovernorPolicy",
+          "linkTypeRid": "ri.EscalationRung.rung-governed-by-policy.GovernorPolicy",
           "objectTypeApiName": "EscalationRung",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coverageRecords",
+          "apiName": "coverageReports",
           "cardinality": "MANY",
-          "displayName": "coverageRecords",
+          "displayName": "coverageReports",
           "linkTypeRid": "ri.GovernorPolicy.policy-covers-murakumo.MurakumoCoverage",
           "objectTypeApiName": "MurakumoCoverage",
           "status": "ACTIVE"
@@ -1142,7 +1335,7 @@
         "aliases": [],
         "apiName": "GovernorPolicy",
         "datasources": [],
-        "description": "A policy rule enforced by the governor module to maintain the non-lawyer boundary and charter compliance.",
+        "description": "A policy record enforcing the non-弁 (UPL) boundary and charter-clean constraints, including egress and execution-mode governance.",
         "displayName": "Governor Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1152,6 +1345,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1170,6 +1375,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernorPolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EnforcementScope",
+            "rid": "ri.GovernorPolicy.enforcementScope",
             "status": {
               "type": "active"
             },
@@ -1212,12 +1429,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.GovernorPolicy.isActive",
+            "displayName": "IsEnforced",
+            "rid": "ri.GovernorPolicy.isEnforced",
             "status": {
               "type": "active"
             },
@@ -1236,12 +1453,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyCategory",
-            "rid": "ri.GovernorPolicy.policyCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1254,6 +1471,30 @@
             },
             "displayName": "PolicyName",
             "rid": "ri.GovernorPolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyType",
+            "rid": "ri.GovernorPolicy.policyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1294,7 +1535,7 @@
     "MessengerRelay": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1307,7 +1548,7 @@
           "cardinality": "ONE",
           "displayName": "case",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResignationCase.case-triggered-relay.MessengerRelay",
+          "linkTypeRid": "ri.ResignationCase.case-triggers-relay.MessengerRelay",
           "objectTypeApiName": "ResignationCase",
           "status": "ACTIVE"
         }
@@ -1316,7 +1557,7 @@
         "aliases": [],
         "apiName": "MessengerRelay",
         "datasources": [],
-        "description": "A relay event where kadode acts as a 使者 (messenger) transmitting an already-formed unilateral resignation.",
+        "description": "A relay record representing the 使者 (messenger) dispatch of a non-negotiating unilateral resignation, enforcing the non-代理人 boundary.",
         "displayName": "Messenger Relay",
         "icon": {
           "color": "#2D72D2",
@@ -1326,12 +1567,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "acknowledgedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AcknowledgedAt",
+            "rid": "ri.MessengerRelay.acknowledgedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MessengerRelay.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.MessengerRelay.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.MessengerRelay.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -1386,12 +1663,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUnilateral": {
+          "isNonNegotiating": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUnilateral",
-            "rid": "ri.MessengerRelay.isUnilateral",
+            "displayName": "IsNonNegotiating",
+            "rid": "ri.MessengerRelay.isNonNegotiating",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MessengerRelay.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1422,12 +1711,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayTimestamp": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RelayTimestamp",
-            "rid": "ri.MessengerRelay.relayTimestamp",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MessengerRelay.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1468,7 +1757,7 @@
     "MurakumoCoverage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1490,7 +1779,7 @@
         "aliases": [],
         "apiName": "MurakumoCoverage",
         "datasources": [],
-        "description": "Coverage report data from the murakumo module tracking test and generation coverage.",
+        "description": "A coverage report record emitted by the Murakumo system tracking test coverage, risk counters, and governance compliance metrics.",
         "displayName": "Murakumo Coverage",
         "icon": {
           "color": "#2D72D2",
@@ -1500,12 +1789,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageScore": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoCoverage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoverageScore",
-            "rid": "ri.MurakumoCoverage.coverageScore",
+            "displayName": "CoverageRatio",
+            "rid": "ri.MurakumoCoverage.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1536,6 +1837,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.MurakumoCoverage.emittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1560,12 +1873,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "failureCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.MurakumoCoverage.generatedAt",
+            "displayName": "FailureCount",
+            "rid": "ri.MurakumoCoverage.failureCount",
             "status": {
               "type": "active"
             },
@@ -1584,12 +1897,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPassing": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPassing",
-            "rid": "ri.MurakumoCoverage.isPassing",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoCoverage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoCoverage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.MurakumoCoverage.riskScore",
             "status": {
               "type": "active"
             },
@@ -1642,7 +1979,7 @@
     "ResignationCase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1659,19 +1996,37 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "currentRung",
+          "apiName": "relays",
           "cardinality": "MANY",
-          "displayName": "currentRung",
-          "linkTypeRid": "ri.ResignationCase.case-at-rung.EscalationRung",
+          "displayName": "relays",
+          "linkTypeRid": "ri.ResignationCase.case-triggers-relay.MessengerRelay",
+          "objectTypeApiName": "MessengerRelay",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "rungs",
+          "cardinality": "MANY",
+          "displayName": "rungs",
+          "linkTypeRid": "ri.ResignationCase.case-escalates-to-rung.EscalationRung",
           "objectTypeApiName": "EscalationRung",
           "status": "ACTIVE"
         },
         {
-          "apiName": "relayEvents",
-          "cardinality": "MANY",
-          "displayName": "relayEvents",
-          "linkTypeRid": "ri.ResignationCase.case-triggered-relay.MessengerRelay",
-          "objectTypeApiName": "MessengerRelay",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kadode-resignation-relay-to-repository-anchor.ResignationCase",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kadode-resignation-relay-to-canonical-parent.ResignationCase",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1679,7 +2034,7 @@
         "aliases": [],
         "apiName": "ResignationCase",
         "datasources": [],
-        "description": "A worker's labour-exit situation, classified and tracked through the escalation ladder.",
+        "description": "A worker's resignation situation tracked through the escalation ladder, classified by situation type and recommended lawful route.",
         "displayName": "Resignation Case",
         "icon": {
           "color": "#2D72D2",
@@ -1689,6 +2044,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResignationCase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1719,18 +2086,6 @@
             },
             "displayName": "EmployerName",
             "rid": "ri.ResignationCase.employerName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "employmentType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmploymentType",
-            "rid": "ri.ResignationCase.employmentType",
             "status": {
               "type": "active"
             },
@@ -1797,12 +2152,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resignationDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ResignationDate",
-            "rid": "ri.ResignationCase.resignationDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResignationCase.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recommendedRoute": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecommendedRoute",
+            "rid": "ri.ResignationCase.recommendedRoute",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResignationCase.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "situationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SituationType",
+            "rid": "ri.ResignationCase.situationType",
             "status": {
               "type": "active"
             },
@@ -1855,7 +2246,7 @@
     "ResignationDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1877,7 +2268,7 @@
         "aliases": [],
         "apiName": "ResignationDocument",
         "datasources": [],
-        "description": "A content-addressed resignation document generated for the worker, citing statutory basis.",
+        "description": "A content-addressed resignation document (退職届, 退職願, 即時退職通知, 内容証明, 有給取得届) generated for the worker with statutory basis citations.",
         "displayName": "Resignation Document",
         "icon": {
           "color": "#2D72D2",
@@ -1887,12 +2278,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.ResignationDocument.contentHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResignationDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentAddress",
+            "rid": "ri.ResignationDocument.contentAddress",
             "status": {
               "type": "active"
             },
@@ -1983,24 +2386,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCharterClean": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCharterClean",
-            "rid": "ri.ResignationDocument.isCharterClean",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResignationDocument.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statutoryCitation": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StatutoryCitation",
-            "rid": "ri.ResignationDocument.statutoryCitation",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResignationDocument.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statutoryBasis": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatutoryBasis",
+            "rid": "ri.ResignationDocument.statutoryBasis",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kadodeResignationRelayGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kadodeResignationRelayGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kadode-resignation-relay-to-repository-anchor.ResignationCase",
+          "objectTypeApiName": "ResignationCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kadodeResignationRelayDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kadodeResignationRelayDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kadode-resignation-relay-to-canonical-parent.ResignationCase",
+          "objectTypeApiName": "ResignationCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKadode",
-    "description": "Ontology for a labour-resignation concierge that classifies a worker's situation, generates lawful resignation documents, and relays an already-formed unilateral resignation as a messenger (使者) within",
-    "displayName": "Kadode Labour-Exit Ontology",
+    "description": "Ontology for a labour-resignation concierge that classifies worker situations, generates resignation documents, and relays unilateral resignations as a messenger within a strict non-lawyer boundary.",
+    "displayName": "Kadode Resignation Relay Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kadode-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

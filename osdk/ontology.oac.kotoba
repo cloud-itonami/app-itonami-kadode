@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kadodelaborexit.ontology
+(ontology cloud.itonami.kadoderesignationrelay.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kadode")
-  (:iri-base "https://itonami.cloud/ns/kadode-labor-exit#")
+  (:iri-base "https://itonami.cloud/ns/kadode-resignation-relay#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kadode-labor-exit/ResignationCase
+  (class :kadode-resignation-relay/ResignationCase
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/workerName :kadode-labor-exit/employerName :kadode-labor-exit/employmentType :kadode-labor-exit/resignationDate :kadode-labor-exit/escalationLevel :kadode-labor-exit/isNegotiationRequired])
-    (:invariant "A ResignationCase must always have a valid statutoryBasis and its escalationLevel must be within the range 0-3.")
-    (:meaning "governed-artifact"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/workerName :kadode-resignation-relay/employerName :kadode-resignation-relay/situationType :kadode-resignation-relay/recommendedRoute :kadode-resignation-relay/escalationLevel :kadode-resignation-relay/isNegotiationRequired])
+    (:invariant "A ResignationCase must always have a recommendedRoute that is a valid rung on the escalation ladder, and isNegotiationRequired must be false")
+    (:meaning "governed-entity"))
 
-  (class :kadode-labor-exit/ResignationDocument
+  (class :kadode-resignation-relay/ResignationDocument
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/documentType :kadode-labor-exit/contentHash :kadode-labor-exit/generatedAt :kadode-labor-exit/statutoryCitation :kadode-labor-exit/isCharterClean])
-    (:invariant "A ResignationDocument must have a non-empty contentHash and isCharterClean must be true before it can be linked to a case.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/documentType :kadode-resignation-relay/contentAddress :kadode-resignation-relay/statutoryBasis :kadode-resignation-relay/generatedAt])
+    (:invariant "A ResignationDocument's contentAddress must be a valid SHA-256 hex digest, and validationDigest must match the contentAddress when execution")
     (:meaning "content-addressed-artifact"))
 
-  (class :kadode-labor-exit/EscalationRung
+  (class :kadode-resignation-relay/MessengerRelay
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/rungLevel :kadode-labor-exit/rungLabel :kadode-labor-exit/isMessengerPermitted :kadode-labor-exit/requiresNegotiation])
-    (:invariant "A MessengerRelay with isUnilateral=false must have a non-empty refusalReason and relayStatus must be 'refused'.")
-    (:meaning "relay-event"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/relayStatus :kadode-resignation-relay/isNonNegotiating :kadode-resignation-relay/refusalReason :kadode-resignation-relay/dispatchedAt :kadode-resignation-relay/acknowledgedAt])
+    (:invariant "A MessengerRelay must have isNonNegotiating set to true; if false, the relay must be refused and the case escalated to a higher rung.")
+    (:meaning "non-agent-boundary"))
 
-  (class :kadode-labor-exit/MessengerRelay
+  (class :kadode-resignation-relay/EscalationRung
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/relayTimestamp :kadode-labor-exit/relayStatus :kadode-labor-exit/isUnilateral :kadode-labor-exit/refusalReason])
-    (:invariant "A GovernorPolicy in the 'boundary' category must have isActive=true and cannot be deactivated without a replacement policy.")
-    (:meaning "boundary-enforcement"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/rungLevel :kadode-resignation-relay/rungLabel :kadode-resignation-relay/isAvailable :kadode-resignation-relay/coverageScore :kadode-resignation-relay/riskCounter])
+    (:invariant "EscalationRung.rungLevel values must form a contiguous sequence from 0 to 3, and isAvailable must be true for all rungs below the current ca")
+    (:meaning "ordered-escalation"))
 
-  (class :kadode-labor-exit/GovernorPolicy
+  (class :kadode-resignation-relay/GovernorPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/policyName :kadode-labor-exit/policyCategory :kadode-labor-exit/isActive :kadode-labor-exit/lastEvaluatedAt])
-    (:invariant "A MurakumoCoverage record must have coverageScore between 0.0 and 1.0 and testCount greater than zero.")
-    (:meaning "coverage-report"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/policyName :kadode-resignation-relay/policyType :kadode-resignation-relay/isEnforced :kadode-resignation-relay/enforcementScope :kadode-resignation-relay/lastEvaluatedAt])
+    (:invariant "A GovernorPolicy with policyType 'boundary' must have isEnforced set to true at all times, and enforcementScope must not be 'per-case' for b")
+    (:meaning "policy-enforcement"))
 
-  (class :kadode-labor-exit/MurakumoCoverage
+  (class :kadode-resignation-relay/MurakumoCoverage
     (:extends [:kotoba/Resource])
-    (:implements [:kadode-labor-exit/DomainGovernedArtifact])
-    (:primary-key :kadode-labor-exit/entityId)
-    (:required [:kadode-labor-exit/entityId :kadode-labor-exit/coverageScore :kadode-labor-exit/testCount :kadode-labor-exit/generatedAt :kadode-labor-exit/isPassing])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Coverage report data from the murakumo module tracking test and generation coverage."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kadode-resignation-relay/entityId)
+    (:required [:kadode-resignation-relay/entityId :kadode-resignation-relay/coverageRatio :kadode-resignation-relay/testCount :kadode-resignation-relay/failureCount :kadode-resignation-relay/riskScore :kadode-resignation-relay/emittedAt])
+    (:invariant "A MurakumoCoverage record must have coverageRatio between 0.0 and 1.0, and riskScore must be non-negative.")
+    (:meaning "observability-artifact"))
 
-  (relation :kadode-labor-exit/caseHasDocument
-    (:from :kadode-labor-exit/ResignationCase)
-    (:to :kadode-labor-exit/ResignationDocument)
-    (:foreign-key :kadode-labor-exit/entityId))
+  (relation :kadode-resignation-relay/caseHasDocument
+    (:from :kadode-resignation-relay/ResignationCase)
+    (:to :kadode-resignation-relay/ResignationDocument)
+    (:foreign-key :kadode-resignation-relay/entityId))
 
-  (relation :kadode-labor-exit/caseAtRung
-    (:from :kadode-labor-exit/ResignationCase)
-    (:to :kadode-labor-exit/EscalationRung)
-    (:foreign-key :kadode-labor-exit/entityId))
+  (relation :kadode-resignation-relay/caseTriggersRelay
+    (:from :kadode-resignation-relay/ResignationCase)
+    (:to :kadode-resignation-relay/MessengerRelay)
+    (:foreign-key :kadode-resignation-relay/entityId))
 
-  (relation :kadode-labor-exit/caseTriggeredRelay
-    (:from :kadode-labor-exit/ResignationCase)
-    (:to :kadode-labor-exit/MessengerRelay)
-    (:foreign-key :kadode-labor-exit/entityId))
+  (relation :kadode-resignation-relay/caseEscalatesToRung
+    (:from :kadode-resignation-relay/ResignationCase)
+    (:to :kadode-resignation-relay/EscalationRung)
+    (:foreign-key :kadode-resignation-relay/entityId))
 
-  (relation :kadode-labor-exit/rungEnforcedByPolicy
-    (:from :kadode-labor-exit/EscalationRung)
-    (:to :kadode-labor-exit/GovernorPolicy)
-    (:foreign-key :kadode-labor-exit/entityId))
+  (relation :kadode-resignation-relay/rungGovernedByPolicy
+    (:from :kadode-resignation-relay/EscalationRung)
+    (:to :kadode-resignation-relay/GovernorPolicy)
+    (:foreign-key :kadode-resignation-relay/entityId))
 
-  (relation :kadode-labor-exit/policyCoversMurakumo
-    (:from :kadode-labor-exit/GovernorPolicy)
-    (:to :kadode-labor-exit/MurakumoCoverage)
-    (:foreign-key :kadode-labor-exit/entityId))
+  (relation :kadode-resignation-relay/policyCoversMurakumo
+    (:from :kadode-resignation-relay/GovernorPolicy)
+    (:to :kadode-resignation-relay/MurakumoCoverage)
+    (:foreign-key :kadode-resignation-relay/entityId))
 
-  (action :kadode-labor-exit/classify-resignation-situation
-    (:target :kadode-labor-exit/ResignationCase)
+  (cross-relation :kadode-resignation-relay/kadodeResignationRelayToRepositoryAnchor
+    (:from :kadode-resignation-relay/ResignationCase)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kadode-resignation-relay/repositoryAnchorId))
+
+  (cross-relation :kadode-resignation-relay/kadodeResignationRelayToCanonicalParent
+    (:from :kadode-resignation-relay/ResignationCase)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kadode-resignation-relay/canonicalTargetId))
+
+  (action :kadode-resignation-relay/classify-resignation-situation
+    (:target :kadode-resignation-relay/ResignationCase)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Classifies a worker's situation and assigns the appropriate escalation rung on the ladder."))
+    (:meaning "Classifies the worker's situation and recommends the lawful route on the escalation ladder."))
 
-  (action :kadode-labor-exit/generate-resignation-document
-    (:target :kadode-labor-exit/ResignationDocument)
+  (action :kadode-resignation-relay/generate-resignation-document
+    (:target :kadode-resignation-relay/ResignationDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a content-addressed resignation document citing the worker's statutory basis."))
+    (:meaning "Generates the worker's own resignation document, content-addressed, citing statutory basis."))
 
-  (action :kadode-labor-exit/dispatch-messenger-relay
-    (:target :kadode-labor-exit/MessengerRelay)
+  (action :kadode-resignation-relay/dispatch-messenger-relay
+    (:target :kadode-resignation-relay/MessengerRelay)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required."))
+    (:meaning "Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation."))
 
-  (action :kadode-labor-exit/enforce-governor-policy
-    (:target :kadode-labor-exit/GovernorPolicy)
+  (action :kadode-resignation-relay/enforce-governor-policy
+    (:target :kadode-resignation-relay/GovernorPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary."))
+    (:meaning "Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance."))
 
-  (action :kadode-labor-exit/emit-murakumo-coverage
-    (:target :kadode-labor-exit/MurakumoCoverage)
+  (action :kadode-resignation-relay/emit-murakumo-coverage
+    (:target :kadode-resignation-relay/MurakumoCoverage)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a coverage report from test and generation runs via the murakumo module."))
+    (:meaning "Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics."))
 
 )

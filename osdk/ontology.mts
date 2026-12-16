@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kadode under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objResignationCase = defineObject({
   apiName: "ResignationCase",
   displayName: "Resignation Case",
   pluralDisplayName: "Resignation Cases",
-  description: "A worker's labour-exit situation, classified and tracked through the escalation ladder.",
+  description: "A worker's resignation situation tracked through the escalation ladder, classified by situation type and recommended lawful route.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,17 @@ export const objResignationCase = defineObject({
     entityId: str(),
     workerName: str(),
     employerName: str(),
-    employmentType: str(),
-    resignationDate: ts(),
+    situationType: str(),
+    recommendedRoute: str(),
     escalationLevel: int(),
     isNegotiationRequired: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,44 +156,23 @@ export const objResignationDocument = defineObject({
   apiName: "ResignationDocument",
   displayName: "Resignation Document",
   pluralDisplayName: "Resignation Documents",
-  description: "A content-addressed resignation document generated for the worker, citing statutory basis.",
+  description: "A content-addressed resignation document (退職届, 退職願, 即時退職通知, 内容証明, 有給取得届) generated for the worker with statutory basis citations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     documentType: str(),
-    contentHash: str(),
+    contentAddress: str(),
+    statutoryBasis: str(),
     generatedAt: ts(),
-    statutoryCitation: str(),
-    isCharterClean: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEscalationRung = defineObject({
-  apiName: "EscalationRung",
-  displayName: "Escalation Rung",
-  pluralDisplayName: "Escalation Rungs",
-  description: "A rung on the escalation ladder from self-resignation through messenger relay to union and lawyer.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    rungLevel: int(),
-    rungLabel: str(),
-    isMessengerPermitted: bool(),
-    requiresNegotiation: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +182,51 @@ export const objMessengerRelay = defineObject({
   apiName: "MessengerRelay",
   displayName: "Messenger Relay",
   pluralDisplayName: "Messenger Relays",
-  description: "A relay event where kadode acts as a 使者 (messenger) transmitting an already-formed unilateral resignation.",
+  description: "A relay record representing the 使者 (messenger) dispatch of a non-negotiating unilateral resignation, enforcing the non-代理人 boundary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    relayTimestamp: ts(),
     relayStatus: str(),
-    isUnilateral: bool(),
+    isNonNegotiating: bool(),
     refusalReason: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dispatchedAt: ts(),
+    acknowledgedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objEscalationRung = defineObject({
+  apiName: "EscalationRung",
+  displayName: "Escalation Rung",
+  pluralDisplayName: "Escalation Rungs",
+  description: "A rung on the escalation ladder (self → 使者 messenger → labour union → lawyer) with policy constraints and coverage metrics.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    rungLevel: int(),
+    rungLabel: str(),
+    isAvailable: bool(),
+    coverageScore: dbl(),
+    riskCounter: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,20 +236,24 @@ export const objGovernorPolicy = defineObject({
   apiName: "GovernorPolicy",
   displayName: "Governor Policy",
   pluralDisplayName: "Governor Policys",
-  description: "A policy rule enforced by the governor module to maintain the non-lawyer boundary and charter compliance.",
+  description: "A policy record enforcing the non-弁 (UPL) boundary and charter-clean constraints, including egress and execution-mode governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     policyName: str(),
-    policyCategory: str(),
-    isActive: bool(),
+    policyType: str(),
+    isEnforced: bool(),
+    enforcementScope: str(),
     lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,20 +263,24 @@ export const objMurakumoCoverage = defineObject({
   apiName: "MurakumoCoverage",
   displayName: "Murakumo Coverage",
   pluralDisplayName: "Murakumo Coverages",
-  description: "Coverage report data from the murakumo module tracking test and generation coverage.",
+  description: "A coverage report record emitted by the Murakumo system tracking test coverage, risk counters, and governance compliance metrics.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    coverageScore: dbl(),
+    coverageRatio: dbl(),
     testCount: int(),
-    generatedAt: ts(),
-    isPassing: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    failureCount: int(),
+    riskScore: dbl(),
+    emittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -244,37 +309,14 @@ export const linkCaseHasDocument = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCaseAtRung = defineLink({
-  apiName: "caseAtRung",
+export const linkCaseTriggersRelay = defineLink({
+  apiName: "caseTriggersRelay",
   one: {
     object: objResignationCase,
     metadata: {
-      apiName: "currentRung",
-      displayName: "currentRung",
-      pluralDisplayName: "currentRung",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEscalationRung,
-    metadata: {
-      apiName: "cases",
-      displayName: "cases",
-      pluralDisplayName: "cases",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCaseTriggeredRelay = defineLink({
-  apiName: "caseTriggeredRelay",
-  one: {
-    object: objResignationCase,
-    metadata: {
-      apiName: "relayEvents",
-      displayName: "relayEvents",
-      pluralDisplayName: "relayEvents",
+      apiName: "relays",
+      displayName: "relays",
+      pluralDisplayName: "relays",
       visibility: "NORMAL",
     },
   },
@@ -290,14 +332,37 @@ export const linkCaseTriggeredRelay = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRungEnforcedByPolicy = defineLink({
-  apiName: "rungEnforcedByPolicy",
+export const linkCaseEscalatesToRung = defineLink({
+  apiName: "caseEscalatesToRung",
+  one: {
+    object: objResignationCase,
+    metadata: {
+      apiName: "rungs",
+      displayName: "rungs",
+      pluralDisplayName: "rungs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEscalationRung,
+    metadata: {
+      apiName: "case",
+      displayName: "case",
+      pluralDisplayName: "case",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRungGovernedByPolicy = defineLink({
+  apiName: "rungGovernedByPolicy",
   one: {
     object: objEscalationRung,
     metadata: {
-      apiName: "enforcingPolicies",
-      displayName: "enforcingPolicies",
-      pluralDisplayName: "enforcingPolicies",
+      apiName: "policies",
+      displayName: "policies",
+      pluralDisplayName: "policies",
       visibility: "NORMAL",
     },
   },
@@ -318,9 +383,9 @@ export const linkPolicyCoversMurakumo = defineLink({
   one: {
     object: objGovernorPolicy,
     metadata: {
-      apiName: "coverageRecords",
-      displayName: "coverageRecords",
-      pluralDisplayName: "coverageRecords",
+      apiName: "coverageReports",
+      displayName: "coverageReports",
+      pluralDisplayName: "coverageReports",
       visibility: "NORMAL",
     },
   },
@@ -336,17 +401,63 @@ export const linkPolicyCoversMurakumo = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kadodeResignationRelayToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kadodeResignationRelayGovernedRecords",
+      displayName: "kadodeResignationRelayGovernedRecords",
+      pluralDisplayName: "kadodeResignationRelayGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResignationCase,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kadodeResignationRelayToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kadodeResignationRelayDomainItems",
+      displayName: "kadodeResignationRelayDomainItems",
+      pluralDisplayName: "kadodeResignationRelayDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResignationCase,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionClassifyResignationSituation = defineCreateObjectAction({
   objectType: objResignationCase,
   apiName: "classify-resignation-situation",
   displayName: "Classify Resignation Situation",
-  description: "Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.",
+  description: "Classifies the worker's situation and recommends the lawful route on the escalation ladder.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     workerName: reqStr(),
     employerName: reqStr(),
-    employmentType: reqStr(),
+    situationType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,13 +470,13 @@ export const actionGenerateResignationDocument = defineCreateObjectAction({
   objectType: objResignationDocument,
   apiName: "generate-resignation-document",
   displayName: "Generate Resignation Document",
-  description: "Generates a content-addressed resignation document citing the worker's statutory basis.",
+  description: "Generates the worker's own resignation document, content-addressed, citing statutory basis.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     documentType: reqStr(),
-    contentHash: reqStr(),
-    generatedAt: reqTs(),
+    contentAddress: reqStr(),
+    statutoryBasis: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,13 +489,13 @@ export const actionDispatchMessengerRelay = defineCreateObjectAction({
   objectType: objMessengerRelay,
   apiName: "dispatch-messenger-relay",
   displayName: "Dispatch Messenger Relay",
-  description: "Relays an already-formed unilateral resignation as a 使者, refusing if negotiation is required.",
+  description: "Relays a non-negotiating unilateral resignation as a 使者, refusing and escalating anything needing negotiation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    relayTimestamp: reqTs(),
     relayStatus: reqStr(),
-    isUnilateral: reqBool(),
+    isNonNegotiating: reqBool(),
+    refusalReason: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +508,13 @@ export const actionEnforceGovernorPolicy = defineCreateObjectAction({
   objectType: objGovernorPolicy,
   apiName: "enforce-governor-policy",
   displayName: "Enforce Governor Policy",
-  description: "Evaluates and enforces a policy rule against the current case state to maintain the non-lawyer boundary.",
+  description: "Enforces the non-弁 boundary and charter-clean constraints including egress and execution-mode governance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     policyName: reqStr(),
-    policyCategory: reqStr(),
-    isActive: reqBool(),
+    policyType: reqStr(),
+    isEnforced: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +527,13 @@ export const actionEmitMurakumoCoverage = defineCreateObjectAction({
   objectType: objMurakumoCoverage,
   apiName: "emit-murakumo-coverage",
   displayName: "Emit Murakumo Coverage",
-  description: "Generates a coverage report from test and generation runs via the murakumo module.",
+  description: "Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    coverageScore: reqDbl(),
+    coverageRatio: reqDbl(),
     testCount: reqInt(),
-    generatedAt: reqTs(),
+    failureCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateResignationDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentHash: {
-      displayName: 'ContentHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentAddress: {
+      displayName: 'ContentAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,7 +56,7 @@ export namespace generateResignationDocument {
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -59,16 +65,22 @@ export namespace generateResignationDocument {
       nullable: false;
       type: 'string';
     };
-    isCharterClean: {
-      displayName: 'IsCharterClean';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    statutoryCitation: {
-      displayName: 'StatutoryCitation';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    statutoryBasis: {
+      displayName: 'StatutoryBasis';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,12 @@ export namespace generateResignationDocument {
   };
 
   /**
-   * Generates a content-addressed resignation document citing the worker's statutory basis.
+   * Generates the worker's own resignation document, content-addressed, citing statutory basis.
    */
   export interface Params {
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +115,15 @@ export namespace generateResignationDocument {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCharterClean?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statutoryCitation?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statutoryBasis: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace generateResignationDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a content-addressed resignation document citing the worker's statutory basis.
+     * Generates the worker's own resignation document, content-addressed, citing statutory basis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateResignationDocument.Params,
@@ -132,29 +148,31 @@ export namespace generateResignationDocument {
 }
 
 /**
- * Generates a content-addressed resignation document citing the worker's statutory basis.
+ * Generates the worker's own resignation document, content-addressed, citing statutory basis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contentAddress
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} documentType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCharterClean]
- * @param {ActionParam.PrimitiveType<"string">} [statutoryCitation]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statutoryBasis
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateResignationDocument extends ActionDefinition<generateResignationDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateResignationDocument';
-    description: "Generates a content-addressed resignation document citing the worker's statutory basis.";
+    description: "Generates the worker's own resignation document, content-addressed, citing statutory basis.";
     displayName: 'Generate Resignation Document';
     modifiedEntities: {
       ResignationDocument: {

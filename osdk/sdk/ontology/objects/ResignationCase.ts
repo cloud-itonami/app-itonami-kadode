@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResignationDocument } from './ResignationDocument.js';
-import type { EscalationRung } from './EscalationRung.js';
 import type { MessengerRelay } from './MessengerRelay.js';
+import type { EscalationRung } from './EscalationRung.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +21,38 @@ import type {
 
 export namespace ResignationCase {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'employerName'
-    | 'employmentType'
     | 'entityId'
     | 'escalationLevel'
     | 'executionMode'
     | 'governanceStatus'
     | 'isNegotiationRequired'
-    | 'resignationDate'
+    | 'ontologyVerificationState'
+    | 'recommendedRoute'
+    | 'repositoryAnchorId'
+    | 'situationType'
     | 'updatedAt'
     | 'validationDigest'
     | 'workerName';
 
   export interface Links {
-    readonly currentRung: EscalationRung.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly documents: ResignationDocument.ObjectSet;
-    readonly relayEvents: MessengerRelay.ObjectSet;
+    readonly relays: MessengerRelay.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly rungs: EscalationRung.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +71,6 @@ export namespace ResignationCase {
      *   display name: 'EmployerName'
      */
     readonly employerName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmploymentType'
-     */
-    readonly employmentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +104,27 @@ export namespace ResignationCase {
     /**
      *   property status: active
      *
-     *   display name: 'ResignationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resignationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecommendedRoute'
+     */
+    readonly recommendedRoute: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SituationType'
+     */
+    readonly situationType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +173,7 @@ export interface ResignationCase extends $ObjectTypeDefinition {
     strictProps: ResignationCase.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResignationCase';
-    description: "A worker's labour-exit situation, classified and tracked through the escalation ladder.";
+    description: "A worker's resignation situation tracked through the escalation ladder, classified by situation type and recommended lawful route.";
     displayName: 'Resignation Case';
     icon: {
       type: 'blueprint';
@@ -157,20 +182,28 @@ export interface ResignationCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      currentRung: $ObjectMetadata.Link<EscalationRung, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       documents: $ObjectMetadata.Link<ResignationDocument, true>;
-      relayEvents: $ObjectMetadata.Link<MessengerRelay, true>;
+      relays: $ObjectMetadata.Link<MessengerRelay, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      rungs: $ObjectMetadata.Link<EscalationRung, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +222,6 @@ export interface ResignationCase extends $ObjectTypeDefinition {
        *   display name: 'EmployerName'
        */
       employerName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmploymentType'
-       */
-      employmentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +255,27 @@ export interface ResignationCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResignationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      resignationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecommendedRoute'
+       */
+      recommendedRoute: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SituationType'
+       */
+      situationType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

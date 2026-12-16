@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyResignationSituation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -25,12 +31,6 @@ export namespace classifyResignationSituation {
     };
     employerName: {
       displayName: 'EmployerName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    employmentType: {
-      displayName: 'EmploymentType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +65,29 @@ export namespace classifyResignationSituation {
       nullable: true;
       type: 'boolean';
     };
-    resignationDate: {
-      displayName: 'ResignationDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    recommendedRoute: {
+      displayName: 'RecommendedRoute';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    situationType: {
+      displayName: 'SituationType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +110,16 @@ export namespace classifyResignationSituation {
   };
 
   /**
-   * Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.
+   * Classifies the worker's situation and recommends the lawful route on the escalation ladder.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly employerName: ActionParam.PrimitiveType<'string'>;
-
-    readonly employmentType: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -113,7 +131,13 @@ export namespace classifyResignationSituation {
 
     readonly isNegotiationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly resignationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recommendedRoute?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly situationType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace classifyResignationSituation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.
+     * Classifies the worker's situation and recommends the lawful route on the escalation ladder.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyResignationSituation.Params,
@@ -140,22 +164,25 @@ export namespace classifyResignationSituation {
 }
 
 /**
- * Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.
+ * Classifies the worker's situation and recommends the lawful route on the escalation ladder.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} employerName
- * @param {ActionParam.PrimitiveType<"string">} employmentType
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} [escalationLevel]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isNegotiationRequired]
- * @param {ActionParam.PrimitiveType<"timestamp">} [resignationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [recommendedRoute]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} situationType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} workerName
@@ -163,7 +190,7 @@ export namespace classifyResignationSituation {
 export interface classifyResignationSituation extends ActionDefinition<classifyResignationSituation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyResignationSituation';
-    description: "Classifies a worker's situation and assigns the appropriate escalation rung on the ladder.";
+    description: "Classifies the worker's situation and recommends the lawful route on the escalation ladder.";
     displayName: 'Classify Resignation Situation';
     modifiedEntities: {
       ResignationCase: {

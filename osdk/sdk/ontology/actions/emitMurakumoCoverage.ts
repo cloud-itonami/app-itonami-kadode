@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitMurakumoCoverage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageScore: {
-      displayName: 'CoverageScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -29,6 +35,12 @@ export namespace emitMurakumoCoverage {
       nullable: false;
       type: 'boolean';
     };
+    emittedAt: {
+      displayName: 'EmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
@@ -41,11 +53,11 @@ export namespace emitMurakumoCoverage {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
+    failureCount: {
+      displayName: 'FailureCount';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,11 +65,23 @@ export namespace emitMurakumoCoverage {
       nullable: false;
       type: 'string';
     };
-    isPassing: {
-      displayName: 'IsPassing';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskScore: {
+      displayName: 'RiskScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     testCount: {
       displayName: 'TestCount';
@@ -80,24 +104,32 @@ export namespace emitMurakumoCoverage {
   };
 
   /**
-   * Generates a coverage report from test and generation runs via the murakumo module.
+   * Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.
    */
   export interface Params {
-    readonly coverageScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly failureCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPassing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly testCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +141,7 @@ export namespace emitMurakumoCoverage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a coverage report from test and generation runs via the murakumo module.
+     * Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitMurakumoCoverage.Params,
@@ -124,20 +156,24 @@ export namespace emitMurakumoCoverage {
 }
 
 /**
- * Generates a coverage report from test and generation runs via the murakumo module.
+ * Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} coverageScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} coverageRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
+ * @param {ActionParam.PrimitiveType<"integer">} failureCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPassing]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [riskScore]
  * @param {ActionParam.PrimitiveType<"integer">} testCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace emitMurakumoCoverage {
 export interface emitMurakumoCoverage extends ActionDefinition<emitMurakumoCoverage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitMurakumoCoverage';
-    description: 'Generates a coverage report from test and generation runs via the murakumo module.';
+    description: 'Emits a coverage report tracking test coverage, risk counters, and governance compliance metrics.';
     displayName: 'Emit Murakumo Coverage';
     modifiedEntities: {
       MurakumoCoverage: {
